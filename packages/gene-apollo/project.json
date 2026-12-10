@@ -14,6 +14,18 @@
         "assets": ["packages/gene-apollo/*.md"]
       }
     },
+    "build-esm": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "outputs": ["{workspaceRoot}/dist/packages/gene-apollo/esm"],
+      "options": {
+        "commands": [
+          "tsc -p packages/gene-apollo/tsconfig.lib.esm.json",
+          "echo {} > dist/packages/gene-apollo/esm/package.json"
+        ],
+        "parallel": false
+      }
+    },
     "lint": {
       "executor": "@nx/eslint:lint",
       "outputs": ["{options.outputFile}"],
