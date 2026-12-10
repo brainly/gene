@@ -14,6 +14,18 @@
         "assets": ["packages/gene/*.md"]
       }
     },
+    "build-esm": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "outputs": ["{workspaceRoot}/dist/packages/gene/esm"],
+      "options": {
+        "commands": [
+          "tsc -p packages/gene/tsconfig.lib.esm.json",
+          "echo {} > dist/packages/gene/esm/package.json"
+        ],
+        "parallel": false
+      }
+    },
     "lint": {
       "executor": "@nx/eslint:lint",
       "outputs": ["{options.outputFile}"],

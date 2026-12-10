@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "rootDir": "./src",
+    "outDir": "../../dist/packages/gene-next/esm",
+    "declaration": false,
+    "sourceMap": false,
+    "paths": {
+      "@brainly-gene/core": ["dist/packages/gene/src/index.d.ts"]
+    }
+  }
+}
